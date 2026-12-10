@@ -27,8 +27,12 @@ jobs:
             dist/snake-dark.svg?palette=github-dark&color_snake=#20D3EE&color_dots=#151b23,#0b3d47,#0f6a7a,#169fb6,#20d3ee
 
       - name: Publish it to the output branch
-        working-directory: dist
+        # snk runs in a container that leaves dist/ owned by root, so the
+        # branch is built in a copy the runner can write to.
         run: |
+          mkdir "$RUNNER_TEMP/snake"
+          cp dist/*.svg "$RUNNER_TEMP/snake/"
+          cd "$RUNNER_TEMP/snake"
           git init -q -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
