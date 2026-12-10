@@ -349,7 +349,17 @@ def iso_cube(cx, cy, s, p):
     return "".join(out)
 
 
-def header(p):
+FACTS = [("map-pin", "Casablanca, Morocco"), ("briefcase", "MedAfrica Logistics"),
+         ("graduation-cap", "EMSI · State Engineer, MIAGE"), ("languages", "Arabic · French · English")]
+ALT = "Yassir Eddakhouche, Odoo Python Developer and State Engineer (MIAGE), Casablanca, Morocco"
+
+
+def header(p, intro="Hi there, I'm", name="Yassir Eddakhouche", roles=ROLES, facts=FACTS,
+           badge="Open to opportunities", art=None, alt=ALT, tone="green"):
+    """The top card. The profile's by default; the portfolio's README passes
+    its own words, brand marks among the facts (("SiReact", text, colour)),
+    and `art`, a function of the palette giving (svg, css, defs) for the
+    right-hand side in place of the cube."""
     W, H, R = 880, 300, 20
     d = p["name"] == "dark"
     defs = []
@@ -395,19 +405,18 @@ def header(p):
                 '<tspan fill="%s">&lt;</tspan><tspan fill="%s"> EDDAKHOUCHE </tspan><tspan fill="%s">/&gt;</tspan>'
                 '</text>' % (MONO, p["primary"], p["fg"], p["primary"]))
     # availability
-    label = "Open to opportunities"
+    label = badge
     lw = width(label, "sans", 12.5, 500)
     pw = 36 + lw + 14
     px, py = W - 36 - pw, 26
     body.append('<rect x="%.2f" y="%s" width="%.2f" height="28" rx="14" fill="%s" fill-opacity=".1" stroke="%s" '
-                'stroke-opacity=".4"/>' % (px, py, pw, p["green"], p["green"]))
+                'stroke-opacity=".4"/>' % (px, py, pw, p[tone], p[tone]))
     body.append('<circle class="ping" cx="%.2f" cy="%s" r="3.5" fill="%s"/><circle cx="%.2f" cy="%s" r="3.5" fill="%s"/>'
-                % (px + 17, py + 14, p["green"], px + 17, py + 14, p["green"]))
-    body.append(text(px + 28, py + 18.5, label, "sans", 12.5, 500, p["green"]))
+                % (px + 17, py + 14, p[tone], px + 17, py + 14, p[tone]))
+    body.append(text(px + 28, py + 18.5, label, "sans", 12.5, 500, p[tone]))
 
     # name
-    body.append(text(36, 108, "Hi there, I'm", "mono", 13, 400, p["subtle"], extra='class="rise r1"'))
-    name = "Yassir Eddakhouche"
+    body.append(text(36, 108, intro, "mono", 13, 400, p["subtle"], extra='class="rise r1"'))
     nw = width(name + ".", "serif", 58, 500, -1.16)
     assert nw < 600, nw
     body.append('<text class="rise r2" x="34" y="166" font-family="%s" font-size="58" font-weight="500" '
@@ -420,30 +429,39 @@ def header(p):
     # roles, typed
     size = 16.5
     body.append(text(36, 228, ">", "mono", size, 500, p["subtle"]))
-    tdefs, tbody = typing(ROLES, 36 + 2 * size * MONO_RATIO, 228, size, p["primary"], p["primary"])
+    tdefs, tbody = typing(roles, 36 + 2 * size * MONO_RATIO, 228, size, p["primary"], p["primary"])
     defs.append(tdefs)
     body.append(tbody)
 
     # facts, each with its icon
     x, y = 36, 270
-    for icon, s in (("map-pin", "Casablanca, Morocco"), ("briefcase", "MedAfrica Logistics"),
-                    ("graduation-cap", "EMSI · State Engineer, MIAGE"), ("languages", "Arabic · French · English")):
+    for fact in facts:
+        icon, s = fact[0], fact[1]
         sw = width(s, "sans", 13.5, 400)
-        body.append(licon(icon, x, y - 12.5, 15, p["subtle"]))
+        if icon.startswith("Si"):
+            body.append(bicon(icon, x, y - 12.5, 15, icon_color(fact[2], p)))
+        else:
+            body.append(licon(icon, x, y - 12.5, 15, p["subtle"]))
         body.append(text(x + 21, y, s, "sans", 13.5, 400, p["muted"]))
         x += 21 + sw + 22
-    assert x < W - 10, x
+    assert x < (W - 10 if art is None else W - 300), x
 
-    # the cube, floating over a glow that takes each face's colour in turn
-    cx, cy, s = 742, 138, 62
-    body.append('<circle class="g1" cx="%d" cy="%d" r="118" fill="url(#gl1)"/>'
-                '<circle class="g2" cx="%d" cy="%d" r="118" fill="url(#gl2)"/>'
-                '<circle class="g3" cx="%d" cy="%d" r="118" fill="url(#gl3)"/>'
-                % (cx, cy + 14, cx, cy + 14, cx, cy + 14))
-    body.append('<ellipse class="shadow" cx="%d" cy="%d" rx="74" ry="14" fill="url(#shg)"/>' % (cx, cy + s + 30))
-    body.append('<g class="bob">%s</g>' % iso_cube(cx, cy, s, p))
+    art_css = ""
+    if art is not None:
+        art_svg, art_css, art_defs = art(p)
+        body.append(art_svg)
+        defs.append(art_defs)
+    else:
+        # the cube, floating over a glow that takes each face's colour in turn
+        cx, cy, s = 742, 138, 62
+        body.append('<circle class="g1" cx="%d" cy="%d" r="118" fill="url(#gl1)"/>'
+                    '<circle class="g2" cx="%d" cy="%d" r="118" fill="url(#gl2)"/>'
+                    '<circle class="g3" cx="%d" cy="%d" r="118" fill="url(#gl3)"/>'
+                    % (cx, cy + 14, cx, cy + 14, cx, cy + 14))
+        body.append('<ellipse class="shadow" cx="%d" cy="%d" rx="74" ry="14" fill="url(#shg)"/>' % (cx, cy + s + 30))
+        body.append('<g class="bob">%s</g>' % iso_cube(cx, cy, s, p))
 
-    css = (edge_css +
+    css = (edge_css + art_css +
            ".a1{animation:d1 18s ease-in-out infinite alternate}.a2{animation:d2 22s ease-in-out infinite alternate}"
            ".a3{animation:d3 20s ease-in-out infinite alternate}"
            "@keyframes d1{50%{transform:translate(110px,40px)}100%{transform:translate(40px,-30px)}}"
@@ -463,8 +481,7 @@ def header(p):
            ".blink{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}"
            ".rise{animation:rise .9s cubic-bezier(.22,1,.36,1) backwards}.r1{animation-delay:.1s}.r2{animation-delay:.25s}"
            "@keyframes rise{from{opacity:0;transform:translateY(10px)}}")
-    return doc(W, H, "".join(body), "Yassir Eddakhouche, Odoo Python Developer and State Engineer (MIAGE), "
-               "Casablanca, Morocco", css, "".join(defs))
+    return doc(W, H, "".join(body), alt, css, "".join(defs))
 
 
 # ── 2. Buttons ─────────────────────────────────────────────────────────────
@@ -472,7 +489,7 @@ BUTTONS = [("portfolio", "globe", "Portfolio"), ("linkedin", "linkedin", "Linked
            ("email", "mail", "Email me"), ("cv", "file-down", "Download CV")]
 
 
-def button(p, icon, label, delay):
+def button(p, icon, label, delay, trail="arrow-up-right"):
     H = 48
     lw = width(label, "sans", 15, 600)
     W = int(math.ceil(20 + 18 + 10 + lw + 14 + 14 + 20))
@@ -480,7 +497,7 @@ def button(p, icon, label, delay):
     body = [face,
             licon(icon, 20, 15, 18, p["primary"]),
             text(48, 29.5, label, "sans", 15, 600, p["fg"]),
-            licon("arrow-up-right", W - 20 - 14, 17, 14, p["subtle"])]
+            licon(trail, W - 20 - 14, 17, 14, p["subtle"])]
     return doc(W, H, "".join(body), label, css)
 
 
@@ -599,10 +616,10 @@ CODE = [
     '        return self.env["erp.solution"].create({"spec": idea, "state": "live"})',
 ]
 KW = {"from", "import", "class", "def", "return", "self", "True", "False", "None"}
-TOKEN = re.compile(r'"""[^"]*"""|"[^"]*"|@[\w.]+|\d+\+?|\w+|\s+|.')
+TOKEN = re.compile(r'#.*|"""[^"]*"""|"[^"]*"|@[\w.]+|\d+\+?|\w+|\s+|.')
 
 
-def highlight(line, p):
+def highlight(line, p, kw=KW):
     out, col, prev = [], 0, ""
     toks = TOKEN.findall(line)
     for i, tk in enumerate(toks):
@@ -610,13 +627,15 @@ def highlight(line, p):
         if tk.isspace():
             col += len(tk)
             continue
-        if tk.startswith('"""'):
+        if tk.startswith("#"):
+            c = p["subtle"]
+        elif tk.startswith('"""'):
             c = p["green"]
         elif tk.startswith('"'):
             c = p["amber"]
         elif tk.startswith("@"):
             c = p["pink"]
-        elif tk in KW:
+        elif tk in kw:
             c = p["violet"]
         elif prev in ("class", "def") or (nxt == "(" and tk[0].isalpha()):
             c = p["primary"]
@@ -632,7 +651,15 @@ def highlight(line, p):
     return out
 
 
-def about(p):
+ABOUT_ALT = ("About me, written as an Odoo model: Odoo Python Developer at MedAfrica "
+             "Logistics, based in Casablanca, State Engineer in MIAGE from EMSI (2025), speaks Arabic, French "
+             "and English; stack: Odoo 17/18, Python, PostgreSQL, OWL, QWeb, PrestaShop.")
+
+
+def about(p, code=CODE, tab_label="yassir_eddakhouche.py", meta="Odoo 18 · Python 3", alt=ABOUT_ALT, kw=KW):
+    """A source file that types itself line by line. The profile's own by
+    default; the module READMEs pass theirs."""
+    CODE = code
     W, R = 880, 18
     size, lh = 14, 24
     cw = size * MONO_RATIO
@@ -646,14 +673,13 @@ def about(p):
             '<line x1="1" y1="%d" x2="%d" y2="%d" stroke="%s"/>' % (bar, W - 1, bar, p["border"])]
     for k in range(3):
         body.append('<circle cx="%d" cy="23" r="5.5" fill="%s" fill-opacity=".45"/>' % (24 + 18 * k, p["subtle"]))
-    tab_label = "yassir_eddakhouche.py"
     tabw = 16 + 15 + 9 + len(tab_label) * 12.5 * MONO_RATIO + 18
     body.append('<path d="M84 %d V18 Q84 10 92 10 H%.2f Q%.2f 10 %.2f 18 V%d Z" fill="%s"/>'
                 % (bar + 1, 84 + tabw - 8, 84 + tabw, 84 + tabw, bar + 1, p["bg"]))
     body.append('<line x1="84" y1="10.5" x2="%.2f" y2="10.5" stroke="%s" stroke-width="1.5"/>' % (84 + tabw, p["primary"]))
     body.append(bicon("SiPython", 100, 20.5, 15, brand("#4B8BBE", p) if p["name"] == "light" else "#6FA8DC"))
     body.append(text(124, 32.5, tab_label, "mono", 12.5, 400, p["fg"]))
-    body.append(text(W - 22, 31, "Odoo 18 · Python 3", "mono", 11.5, 400, p["subtle"], anchor="end"))
+    body.append(text(W - 22, 31, meta, "mono", 11.5, 400, p["subtle"], anchor="end"))
 
     # timing: each line types in turn, then the file holds, fades, and starts over
     t, times = 0.8, []
@@ -672,7 +698,7 @@ def about(p):
                          extra='fill-opacity=".55" class="g%d"' % i))
         css.append(".g%d{animation:g%d %.2fs infinite}@keyframes g%d{0%%,%s{opacity:0}%s,100%%{opacity:1}}"
                    % (i, i, T, i, pct(times[i][0], T), pct(times[i][0] + 0.01, T)))
-        for col, tk, c in highlight(line, p):
+        for col, tk, c in highlight(line, p, kw):
             rows.append(text(X0 + col * cw, y, tk, "mono", size, 400, c))
         n = len(line.strip())
         if n:
@@ -716,10 +742,7 @@ def about(p):
                 '</g></g>'
                 % ("".join(rows), "".join(covers), W - 2, lh, p["fg"], ".035" if p["name"] == "dark" else ".045",
                    last_y - 13, X0 + len(CODE[-1]) * cw, last_y + 4 - 15, p["primary"]))
-    return doc(W, H, "".join(body), "About me, written as an Odoo model: Odoo Python Developer at MedAfrica "
-               "Logistics, based in Casablanca, State Engineer in MIAGE from EMSI (2025), speaks Arabic, French "
-               "and English; stack: Odoo 17/18, Python, PostgreSQL, OWL, QWeb, PrestaShop.",
-               "".join(css), "".join(defs))
+    return doc(W, H, "".join(body), alt, "".join(css), "".join(defs))
 
 
 # ── 6. Experience timeline ─────────────────────────────────────────────────
