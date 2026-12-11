@@ -758,7 +758,9 @@ GROUPS = [
                        "time clocks, and the Outletna e-commerce platform synced with PrestaShop.",
                   metrics=[("200+", "daily employees"), ("5", "business modules"), ("Intern to CDI", "hired full-time")]),
          ]),
-    dict(company="EMSI", icon="graduation-cap", meta="Moroccan School of Engineering Sciences · Casablanca",
+    # The school's mark from its logo, without the tagline, which is too
+    # small to read at that size; kept in this repository.
+    dict(company="EMSI", logo=os.path.join(ROOT, "scripts", "logos", "emsi.png"), initials="EM", meta="Moroccan School of Engineering Sciences · Casablanca",
          roles=[dict(title="State Engineer, MIAGE", kind="Degree", dates="Jul 2025",
                      desc="Five years of computer science and information systems, crowned by the state "
                           "engineering degree.",
