@@ -9,7 +9,7 @@
 </picture>
 </a>
 
-<a href="https://eddakhouche-prtfl.vercel.app/portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" height="48" alt="Portfolio"></picture></a> <a href="https://www.linkedin.com/in/yassir-eddakhouche/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" height="48" alt="LinkedIn"></picture></a> <a href="mailto:yassireddakhouche@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" height="48" alt="Email me"></picture></a> <a href="https://drive.usercontent.google.com/download?id=1kSbFw3TqwI-qXXaRlD7EBA0aU6LpFryq&export=download&authuser=0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cv-dark.svg"><img src="assets/btn-cv-light.svg" height="48" alt="Download CV"></picture></a>
+<a href="https://eddakhouche-prtfl.vercel.app/portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" height="48" alt="Portfolio"></picture></a> <a href="https://www.linkedin.com/in/yassir-eddakhouche/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" height="48" alt="LinkedIn"></picture></a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yassireddakhouche@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" height="48" alt="Email me"></picture></a> <a href="https://drive.usercontent.google.com/download?id=1kSbFw3TqwI-qXXaRlD7EBA0aU6LpFryq&export=download&authuser=0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cv-dark.svg"><img src="assets/btn-cv-light.svg" height="48" alt="Download CV"></picture></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
@@ -212,7 +212,7 @@ A tender-and-RFP assistant for Moroccan SMEs: it pulls in the consultations that
 
 <br><br>
 
-<a href="mailto:yassireddakhouche@gmail.com">
+<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yassireddakhouche@gmail.com">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
   <img src="assets/footer-light.svg" width="100%" alt="Let's work together. A question, an opportunity? Send me a message and I'll get back to you quickly.">
