@@ -750,9 +750,11 @@ GROUPS = [
     dict(company="MedAfrica Logistics", logo="MEDAF-WWE-MOBLOG3.png", initials="MA",
          meta="Casablanca, Morocco · On-site · Jan 2026 – Present", roles=[
              dict(title="Odoo Junior Developer", kind="Full-time", dates="Aug 2026 – Present", current=True,
-                  desc="Skybox: an Odoo 18 logistics and parcel-tracking module for international package "
-                       "forwarding, with role-based access and an API where Odoo is the authenticator.",
-                  metrics=[("Odoo 18", "Skybox module"), ("3 roles", "access control"), ("API", "key + tokens")]),
+                  desc="Skybox: the whole warehouse run in Odoo 18, from receiving to shipping. A 30-endpoint "
+                       "mobile API with five roles, automated picking, Express labels printed by a Python agent, "
+                       "a live stock board, and protection against brute force and double scans.",
+                  metrics=[("30", "mobile API endpoints"), ("8 steps", "receiving to shipping"),
+                           ("12,000+", "lines of Python")]),
              dict(title="Odoo Junior Developer", kind="Internship", dates="Jan – Jul 2026",
                   desc="Designed and shipped two complete Odoo solutions on my own: an HR system with biometric "
                        "time clocks, and the Outletna e-commerce platform synced with PrestaShop.",
